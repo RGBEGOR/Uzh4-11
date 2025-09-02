@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Разработка «узбекской модели» и начало экономических реформ</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg: #0f1b2b;        /* фон страницы */
+      --card: #13243a;      /* фон карточек/контейнера */
+      --text: #eaf0f8;      /* основной текст */
+      --muted: #b7c3d6;     /* подписи/вторичный текст */
+      --gold: #d4af37;      /* акцент */
+      --shadow: 0 8px 22px rgba(0,0,0,.35);
+      --good: #51d68a;
+      --bad: #ff6b6b;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; padding: 0;
+      background: url('./img/BG.png') no-repeat center/cover fixed;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--bg);
+      color: #fff; padding: 20px; text-align: center; margin-bottom: 20px;
+      border-bottom: 1px solid rgba(212,175,55,.35);
+      position: sticky; top: 0; z-index: 5;
+    }
+    header img { width: 65px; margin-right: 10px; vertical-align: middle; }
+    header h1 { display: inline-block; font-size: 22px; margin: 0; line-height: 1.25; }
+
+    .container { padding: 20px; max-width: 900px; margin: 0 auto; background: var(--card);
+      border-radius: 10px; box-shadow: var(--shadow); }
+
+    p { font-size: 18px; color: var(--text); line-height: 1.6; }
+    ul { margin-left: 20px; font-size: 18px; }
+    ul li { margin: 6px 0; }
+
+    h2 { color: #fff; margin-top: 20px; font-size: 25px; position: relative; }
+    h2::after{ content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius:999px; }
+
+    .image-container { text-align: center; margin: 16px 0; }
+    .image-container img { max-width: 100%; height: auto; border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+    .image-container img:hover { transform: scale(1.04); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45); }
+    .image-container .caption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    @media (max-width: 880px){ .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background:#0f2136; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:14px; }
+
+    .callout{
+      border:1px solid rgba(212,175,55,.35);
+      background:#0a1524;
+      border-left:4px solid var(--gold);
+      border-radius:10px;
+      padding:12px 14px;
+      margin:12px 0;
+    }
+    .callout h3{ margin:0 0 6px 0; font-size:18px; color:var(--gold); letter-spacing:.3px; }
+    .muted{ color: var(--muted); font-size: 16px; }
+    .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background:#0a1524; border:1px solid rgba(212,175,55,.25); padding:2px 6px; border-radius:6px; }
+
+    /* Мини-практикум */
+    .btn{ padding: 10px 14px; background-color: transparent; border-radius: 8px;
+      border: 1px solid var(--gold); color: var(--text); cursor: pointer; transition: .2s ease;
+      display: inline-flex; align-items:center; justify-content:center; white-space: nowrap; }
+    .btn:hover{ background: rgba(212,175,55,.1); transform: translateY(-1px); }
+    .btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+    .form-control{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(212,175,55,.35);
+      background:#0a1524; color:var(--text); }
+    .q-row{ display:grid; grid-template-columns: minmax(0,1fr) auto; gap:10px; align-items:center; }
+    .q-row > *{ min-width: 0; }
+    .q-row-3{ grid-template-columns: repeat(3, minmax(0,1fr)) auto; }
+    .q-feedback{ margin-top:6px; font-size:.95rem; }
+    .ok{ color: var(--good); font-weight:600; }
+    .bad{ color: var(--bad); font-weight:600; }
+    .okfield{ border-color: rgba(81,214,138,.85) !important; box-shadow: 0 0 0 2px rgba(81,214,138,.15) inset; }
+    .badfield{ border-color: rgba(255,107,107,.95) !important; box-shadow: 0 0 0 2px rgba(255,107,107,.15) inset; }
+
+    @media (max-width: 700px){
+      .container{ padding: 16px; }
+      h2{ font-size:22px; }
+      p, ul{ font-size: 17px; }
+      .q-row{ grid-template-columns: 1fr; }
+      .q-row-3{ grid-template-columns: 1fr; }
+      .btn{ width:100%; }
+    }
+
+    footer { text-align: center; padding: 10px; background-color: var(--bg); color: #fff;
+      margin-top: 20px; border-top: 1px solid rgba(212,175,55,.35); }
+
+    /* Плавное появление секций при скролле */
+    section{ will-change: transform, opacity; }
+    .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .6s ease; }
+    .reveal.inview{ opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>3.1-3.2. Разработка узбекской модели. Начало экономических реформ</h1>
+  </header>
+
+  <div class="container">
+
+    <!-- Введение: выбор своего пути -->
+    <section>
+      <h2>Своеобразный путь перехода к рынку</h2>
+      <p>В период обретения независимости социально-экономическое положение в Узбекистане было крайне тяжёлым. В этих условиях страна отказалась от советской централизованной системы планирования и избрала путь рыночной экономики. Мировой опыт показывает, что не существует единого «шаблона» развития: каждая страна формирует свою модель с учётом исторических традиций и национальных особенностей.</p>
+      <p>Именно так была разработана <strong>«узбекская модель» развития</strong> — переход к рынку на основе общей программы и закономерных критериев, соответствующих нашим реалиям и целям общества.</p>
+      <div class="image-container">
+        <img src="./img/K1.png" alt="Концепция узбекской модели">
+        <div class="caption">«Узбекская модель»: адаптация мировых закономерностей к национальным особенностям</div>
+      </div>
+      <div class="callout">
+        <h3>Пояснение терминов</h3>
+        <ul>
+          <li><strong>Концепция</strong> — система взглядов или проект развития определённой сферы.</li>
+          <li><strong>Санкция</strong> — юридическая мера ответственности, применяемая к правонарушителю.</li>
+          <li><strong>Стратегия</strong> — средства и методы долгосрочного достижения целей.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Первый этап: правовые основы и стабилизация -->
+    <section>
+      <h2>Первый этап реформ: правовые основы и стабилизация</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p>С первых лет независимости были приняты законы и указы о социальной защите, пенсионном обеспечении, защите прав потребителей, охране здоровья. <strong>Правовые основы рыночных отношений</strong> получили закрепление в Конституции и более чем ста законах, принятых Верховным Советом на первом этапе.</p>
+        </div>
+        <div class="card">
+          <p>Задачи этапа: преодоление последствий административно-командной системы, выход из кризиса и <strong>стабилизация экономики</strong>; формирование <strong>рыночной инфраструктуры</strong> и институтов.</p>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K2.png" alt="Рыночная инфраструктура и правовые основы">
+        <div class="caption">От системы планирования — к институтам рынка и социальной защите</div>
+      </div>
+    </section>
+
+    <!-- Пять принципов -->
+    <section>
+      <h2>Пять принципов «узбекской модели»</h2>
+      <div class="callout">
+        <h3>Запомните!</h3>
+        <ul>
+          <li>Экономика — <strong>выше политики</strong> и освобождена от идеологии.</li>
+          <li><strong>Государство</strong> — главный реформатор и инициатор экономических перемен.</li>
+          <li><strong>Верховенство закона</strong> и равенство всех перед законом.</li>
+          <li><strong>Сильная социальная политика</strong>, приоритет защиты нуждающихся.</li>
+          <li><strong>Поэтапность</strong> и последовательность перехода к рынку.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Приватизация -->
+    <section>
+      <h2>Разгосударствление и приватизация</h2>
+      <p><strong>18 ноября 1991 года</strong> принят Закон «О разгосударствлении и приватизации». На начальном этапе приватизация охватила жилищный фонд, торговлю, местную промышленность, услуги и подготовку сельхозпродукции. Для управления процессом в <strong>феврале 1992</strong> создан Государственный комитет по управлению госимуществом и его приватизации (в <strong>1994</strong> реорганизован в комитет по госимуществу и поддержке предпринимательства). <strong>1994</strong> ознаменовал завершение «малой приватизации», к <strong>1998</strong> — резкий рост числа приватизированных предприятий.</p>
+      <div class="callout">
+        <h3>Итог</h3>
+        <p>Сформировалась <strong>многоукладная экономика</strong> и класс собственников; работники получали акции приватизируемых предприятий на льготных условиях; устаревшие фонды и соцобъекты передавались новым собственникам безвозмездно.</p>
+      </div>
+    </section>
+
+    <!-- Национальная валюта -->
+    <section>
+      <h2>Введение национальной валюты</h2>
+      <p>В 1991–1993 гг. Узбекистан оставался в рублёвой зоне, что создавало дефициты и ценовые дисбалансы. <strong>1 ноября 1993</strong> в обращение введён сум-купон, что позволило накопить опыт денежного обращения. Согласно Указу Президента, <strong>с 1 июля 1994 года</strong> введено единое платёжное средство — <strong>сум</strong>.</p>
+      <div class="grid-2">
+        <div class="card">
+          <p><strong>Памятка (номиналы):</strong> 1994 — 1, 3, 5, 10, 25, 50, 100; 1997 — 200; 2000 — 500; 2001 — 1000; 2013 — 5000; 2017 — 10000 и 50000.</p>
+        </div>
+        <div class="card">
+          <p>Введение национальной валюты стало ключевым шагом финансовой самостоятельности и макроэкономической стабилизации.</p>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K3.png" alt="Сум-купоны и банкноты">
+        <div class="caption">От сум-купона (1993) к национальной валюте (1994)</div>
+      </div>
+    </section>
+
+    <!-- Транспорт и коммуникации -->
+    <section>
+      <h2>Современная транспортно-коммуникационная система</h2>
+      <p>После независимости созданы ключевые национальные операторы: <strong>«Узбекистон ҳаво йуллари» (1992)</strong>, <strong>«Узавтотранс» (1993)</strong>, <strong>АК «Узбекистон темир йуллари» (1994)</strong>. Реализованы масштабные проекты автодорог и железных дорог: Камчикский и Резакский тоннели, магистрали регионального значения, <strong>Ангрен–Пап</strong> (открыт в 2016, тоннель Камчик ~19,2 км), развитие международных направлений.</p>
+      <div class="callout">
+        <h3>Скоростное сообщение</h3>
+        <p><strong>«Афросиаб»</strong> введён в коммерческую эксплуатацию в 2011 г.; дальнейшее развитие скоростных линий: <strong>2015</strong> — до Карши; <strong>2016</strong> — Ташкент–Бухара; <strong>2018</strong> — Ташкент–Хива.</p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K4.png" alt="Инфраструктурные проекты и скоростной поезд">
+        <div class="caption">Скоростные магистрали и новые логистические коридоры</div>
+      </div>
+    </section>
+
+    <!-- Автопром -->
+    <section>
+      <h2>Основы национального автомобилестроения</h2>
+      <p>В августе 1992 г. подписано соглашение с <strong>Daewoo Motors</strong> о создании СП «УзДЭУавто» в Асака (доли 50%/50% с «Узавтосаноат»). <strong>Июль 1996</strong> — открытие завода. Позже сформирован кластер: <strong>GM Uzbekistan (2007)</strong>, <strong>SamKochAvto (2009)</strong>, <strong>JV MAN Avto-Uzbekistan (2009)</strong> и др., более 75 предприятий по комплектующим.</p>
+      <div class="callout">
+        <h3>Запомните!</h3>
+        <p>Серии автомобилей: <strong>1996</strong> — Damas, Tico, Nexia; <strong>2001</strong> — Matiz; <strong>2003</strong> — Chevrolet Lacetti; <strong>2007–2014</strong> — Captiva, Epica, Spark, Malibu, Gentra, Orlando и др.; <strong>2015</strong> — Malibu II; запущен бренд <strong>Ravon</strong>.</p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K5.png" alt="Национальный автопром Узбекистана">
+        <div class="caption">От СП «УзДЭУавто» к современному автомобилестроительному кластеру</div>
+      </div>
+    </section>
+
+    <!-- Аграрные реформы -->
+    <section>
+      <h2>Аграрные реформы и продовольственная безопасность</h2>
+      <p>В 1991–2000 гг. проведены глубокие преобразования в сельском хозяйстве: отказ от хлопковой монополии, курс на <strong>зерновую независимость</strong>, развитие фермерства. <strong>Закон «О дехканских (фермерских) хозяйствах» (1992)</strong> стал правовой опорой отрасли. Внедрялись современные технологии (капельное орошение, посадка под плёнку), частный сектор обеспечил до 75% мяса и молока.</p>
+      <div class="grid-2">
+        <div class="card">
+          <p><strong>Мелиорация и вода:</strong> 2003–2009 — 21 проект (≈$801,5 млн); 2008–2012 — улучшено состояние ~1,5 млн га, снижены площадь с высоким уровнем грунтовых вод и засолённость.</p>
+        </div>
+        <div class="card">
+          <p><strong>Сады интенсивного типа:</strong> к 2017 г. более 5,5 тыс. га; продукция экспортируется в страны СНГ и Европу.</p>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K6.png" alt="Фермерские хозяйства и мелиорация">
+        <div class="caption">Фермерство, мелиорация и интенсивные сады — новые драйверы агросектора</div>
+      </div>
+    </section>
+
+    <!-- Пояснение терминов (дублируем блок компактно для быстрого доступа) -->
+    <section>
+      <h2>Пояснение терминов (сборник)</h2>
+      <ul>
+        <li><strong>Концепция</strong> — обширный проект или система взглядов о развитии сферы.</li>
+        <li><strong>Санкция</strong> — мера юридической ответственности за правонарушение.</li>
+        <li><strong>Стратегия</strong> — долгосрочные средства и методы достижения целей.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Мини-практикум ===== -->
+    <section id="quiz">
+      <h2>Мини-практикум: «узбекская модель» и ключевые решения</h2>
+      <div class="card">
+
+        <div class="q-item">
+          <p><strong>1.</strong> Укажите год принятия Закона <span class="kbd">«О разгосударствлении и приватизации»</span>:</p>
+          <div class="q-row">
+            <input id="q1" type="text" inputmode="numeric" placeholder="Например: 1991" class="form-control">
+            <button class="btn" onclick="checkP1()">Проверить</button>
+          </div>
+          <div id="q1fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>2.</strong> С какого дня <em>национальная валюта</em> (сум) стала единственным законным платёжным средством?</p>
+          <div class="q-row">
+            <select id="q2" class="form-control">
+              <option value="">— выберите дату —</option>
+              <option value="1994-07-01">1 июля 1994</option>
+              <option value="1993-11-01">1 ноября 1993</option>
+              <option value="1997-01-01">1 января 1997</option>
+            </select>
+            <button class="btn" onclick="checkP2()">Проверить</button>
+          </div>
+          <div id="q2fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>3.</strong> Максимальный номинал банкноты <em>первого выпуска 1994 года</em> составлял … сумов.</p>
+          <div class="q-row">
+            <input id="q3" type="text" inputmode="numeric" placeholder="Например: 100" class="form-control">
+            <button class="btn" onclick="checkP3()">Проверить</button>
+          </div>
+          <div id="q3fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>4.</strong> Как называется скоростной поезд, запущенный на направлении Ташкент–Самарканд в 2011 году?</p>
+          <div class="q-row">
+            <input id="q4" type="text" placeholder="Например: Афросиаб" class="form-control">
+            <button class="btn" onclick="checkP4()">Проверить</button>
+          </div>
+          <div id="q4fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>5.</strong> В каком году был открыт автомобильный завод в Асака (СП «УзДЭУавто»)?</p>
+          <div class="q-row">
+            <input id="q5" type="text" inputmode="numeric" placeholder="Например: 1996" class="form-control">
+            <button class="btn" onclick="checkP5()">Проверить</button>
+          </div>
+          <div id="q5fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>6.</strong> Назовите три модели, запущенные в производство в 1996 году (через запятую):</p>
+          <div class="q-row">
+            <input id="q6a" type="text" placeholder="Модель 1" class="form-control">
+            <button class="btn" onclick="checkP6()">Проверить</button>
+          </div>
+          <div class="muted" style="margin-top:6px;">Подсказка: малолитражки и седан, ставшие символами эпохи.</div>
+          <div id="q6fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>7.</strong> Какой из пяти принципов прямо говорит о приоритете защиты нуждающихся слоёв населения?</p>
+          <div class="q-row">
+            <select id="q7" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="economy">Экономика выше политики</option>
+              <option value="state">Государство — главный реформатор</option>
+              <option value="law">Верховенство закона</option>
+              <option value="social">Сильная социальная политика</option>
+              <option value="gradual">Поэтапный переход к рынку</option>
+            </select>
+            <button class="btn" onclick="checkP7()">Проверить</button>
+          </div>
+          <div id="q7fb" class="q-feedback"></div>
+        </div>
+
+      </div>
+      <p class="muted" style="margin-top:10px;">Подсказка: разделы «Приватизация», «Национальная валюта», «Транспорт», «Автопром», «Пять принципов».</p>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025–2026 Блочный проект GPT/Leader — «Узбекская модель и экономические реформы»
+  </footer>
+
+  <script>
+    // ====== Вспомогательные ======
+    function normNum(s){ return (s||'').toString().trim().replace(',', '.'); }
+    function parseIntSafe(s){
+      const n = parseInt((s||'').toString().replace(/[^\d]/g,''),10);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    // ====== Проверки мини-практикума (новая версия) ======
+    function checkP1(){
+      const val = (document.getElementById('q1').value || '').trim();
+      const fb = document.getElementById('q1fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите год.</span>'; return; }
+      if(val === '1991'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Закон принят <strong>18 ноября 1991 года</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Это <em>1991</em>.';
+      }
+    }
+
+    function checkP2(){
+      const val = document.getElementById('q2').value;
+      const fb = document.getElementById('q2fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(val === '1994-07-01'){
+        fb.innerHTML = '<span class="ok">Верно!</span> <strong>1 июля 1994</strong> введён сум как единственное законное платёжное средство.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подумайте о лете 1994 года.';
+      }
+    }
+
+    function checkP3(){
+      const val = (document.getElementById('q3').value || '').trim();
+      const fb = document.getElementById('q3fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите число.</span>'; return; }
+      if(val === '100'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Максимальный номинал 1994 года — <strong>100</strong> сумов.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подсказка: трёхзначное число, но меньше 200.';
+      }
+    }
+
+    function checkP4(){
+      const raw = (document.getElementById('q4').value || '').trim().toLowerCase();
+      const val = raw.replace('ё','е');
+      const fb = document.getElementById('q4fb');
+      if(!raw){ fb.innerHTML = '<span class="bad">Введите название поезда.</span>'; return; }
+      const ok = ['афросиаб','afrosiab','афросиаб ','афросиёб','afrosiyob'].some(x=> val === x.trim());
+      if(ok){
+        fb.innerHTML = '<span class="ok">Верно!</span> Скоростной поезд — <strong>«Афросиаб»</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подумайте о названии древнего города на месте Самарканда.';
+      }
+    }
+
+    function checkP5(){
+      const val = (document.getElementById('q5').value || '').trim();
+      const fb = document.getElementById('q5fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите год.</span>'; return; }
+      if(val === '1996'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Завод в Асака открыт в <strong>1996</strong> году.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Это середина 1990‑х.';
+      }
+    }
+
+    function normCarName(s){
+      return (s||'').toString().trim().toLowerCase()
+        .replace('ё','е')
+        .replace(/\s+/g,' ');
+    }
+    function checkP6(){
+      const fb = document.getElementById('q6fb');
+      const raw = (document.getElementById('q6a').value || '').split(',');
+      if(!raw || raw.length === 0 || raw[0].trim()===''){ fb.innerHTML = '<span class="bad">Введите три модели через запятую.</span>'; return; }
+      const userSet = new Set(raw.map(normCarName));
+      const okSet = new Set(['damas','тико','tico','нексия','nexia']);
+      const hasDamas = userSet.has('damas');
+      const hasTico = userSet.has('tico') || userSet.has('тико');
+      const hasNexia = userSet.has('nexia') || userSet.has('нексия');
+      if(hasDamas && hasTico && hasNexia){
+        fb.innerHTML = '<span class="ok">Верно!</span> В 1996 начаты: <strong>Damas, Tico, Nexia</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Частично верно.</span> Нужны три: Damas, Tico и Nexia.';
+      }
+    }
+
+    function checkP7(){
+      const val = document.getElementById('q7').value;
+      const fb = document.getElementById('q7fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(val === 'social'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Принцип <strong>сильной социальной политики</strong> подчёркивает защиту нуждающихся.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подумайте о социальной поддержке.';
+      }
+    }
+
+    // Плавное появление секций
+    const sections = Array.from(document.querySelectorAll('section'));
+    sections.forEach(s => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
+
